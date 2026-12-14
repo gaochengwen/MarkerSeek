@@ -6,6 +6,29 @@ MarkerSeek is a command-line tool for discovering plastid-genome regions that ar
 
 In addition to the command-line implementation, MarkerSeek is also provided as a web-based tool, available at http://www.bioseqhub.cn/markerseek.
 
+## Citation
+
+The MarkerSeek paper was published online in **BMC Bioinformatics** on **9 December 2026**. Please cite the paper if you use MarkerSeek in your research.
+
+> Gao C, Song H, Wu C, Zhao X. MarkerSeek: genome-wide discovery, scoring and in silico evaluation of plastid DNA barcodes with a web platform and 2,112-genus catalogue. *BMC Bioinformatics* (2026). [`10.1186/s12859-026-06802-8`](https://doi.org/10.1186/s12859-026-06802-8)
+
+<details>
+<summary>BibTeX</summary>
+
+```bibtex
+@article{Gao2026MarkerSeek,
+  author  = {Gao, Chengwen and Song, Haiyan and Wu, Chuanhong and Zhao, Xiangzhong},
+  title   = {{MarkerSeek}: genome-wide discovery, scoring and in silico evaluation of plastid {DNA} barcodes with a web platform and 2,112-genus catalogue},
+  journal = {BMC Bioinformatics},
+  year    = {2026},
+  month   = dec,
+  doi     = {10.1186/s12859-026-06802-8},
+  url     = {https://doi.org/10.1186/s12859-026-06802-8}
+}
+```
+
+</details>
+
 ## Biological Background
 
 Plastid genomes are widely used in plant systematics because they are usually compact, collinearly annotated, and recoverable from genome skimming data. Classical plant DNA barcoding depends on finding loci that are variable enough to separate closely related species while being flanked by conserved sequence suitable for robust PCR amplification. MarkerSeek targets that problem at whole-plastome scale.
@@ -316,10 +339,6 @@ Genome-wide MAFFT alignment uses `--retree 2 --maxiterate 0` (FFT-NS-2, progress
 Primer design + in-silico PCR is the second-largest cost. The two structural choices that keep it tractable are: (a) primer3 evaluation only on the reference, with binding-only universality checks on the rest, short-circuiting on the first valid pair per sample; (b) per-amplicon variable / indel statistics computed by reusing the genome-wide alignment, never spawning a per-pair MAFFT subprocess.
 
 Output writing is otherwise dominated by matplotlib figures (Pi, similarity, primer summary). The raw amplicon-FASTA outputs (`primer_amplicons.fasta`, `primer_amplicons_alignment.fasta`) were deliberately removed to drop a per-primer MAFFT subprocess loop that previously ran during `write_analysis_outputs`.
-
-## Citation
-
-If MarkerSeek supports your analysis, cite this repository and the underlying methods and software listed below.
 
 ## References
 
